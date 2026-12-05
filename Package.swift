@@ -23,7 +23,7 @@ let package = Package(
             name: "ECMA 427",
             dependencies: [
                 .product(name: "ECMA", package: "ecma"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
             ]
         ),
         .testTarget(

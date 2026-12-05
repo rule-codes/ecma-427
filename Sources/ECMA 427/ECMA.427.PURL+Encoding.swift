@@ -1,4 +1,4 @@
-import RFC_3986
+import IETF_RFC_3986
 
 extension ECMA.`427`.PURL {
     static let allowed = IETF.RFC.`3986`.ByteSet.unreserved.union(IETF.RFC.`3986`.ByteSet(ascii: ":"))
