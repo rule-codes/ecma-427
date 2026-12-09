@@ -1,6 +1,6 @@
 # ecma-427
 
-Use this package when you need to read, build or compare Package-URLs (PURLs), the `pkg:` identifiers that SBOM formats use to name a package. Start from `ECMA.`427`.PURL`. For the SBOM formats themselves, use swift-ecma-424 for CycloneDX or swift-iso-5962 for SPDX.
+Use this package when you need to read, build or compare Package-URLs (PURLs), the `pkg:` identifiers that SBOM formats use to name a package. Start from `ECMA.`427`.PURL`. For the SBOM formats themselves, use ecma-424 for CycloneDX or iso-5962 for SPDX.
 
 ## Laws
 
