@@ -1,5 +1,3 @@
-// Transliterated from the purl-spec v1.0.0 test suite (package-url/purl-spec, tests/spec and tests/types), MIT.
-// Cases whose expectation rests on a type definition rather than on ECMA-427 Clause 5 are left out.
 import ECMA_427
 
 extension `ECMA.427.PURL Tests`.Test.Build {
