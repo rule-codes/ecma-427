@@ -54,7 +54,7 @@ extension ECMA.`427`.PURL {
             return try ECMA.`427`.PURL.Qualifier(key: String(key), value: try Self.decode(pair[pair.index(after: equals)...]))
         }
         let qualifiers = pairs.filter { !$0.value.isEmpty }
-        if let key = Self.repeated(qualifiers.map(\.key).sorted()) { throw .duplicate(key) }
+        if let key = Self.repeated(Self.normalized(qualifiers)) { throw .duplicate(key) }
         return qualifiers
     }
 }
