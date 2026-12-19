@@ -1,3 +1,4 @@
+import Version
 extension ECMA.`427`.PURL {
     public init(_ string: some StringProtocol) throws(ECMA.`427`.Error) {
         var remainder = Substring(string)
@@ -34,7 +35,7 @@ extension ECMA.`427`.PURL {
             type: type,
             namespace: namespace,
             name: try Self.decode(last),
-            version: version,
+            version: version.map { Version.Opaque($0) },
             qualifiers: qualifiers,
             subpath: subpath
         )

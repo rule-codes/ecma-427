@@ -1,5 +1,6 @@
 import ECMA_427
 import Testing
+import Version
 
 enum `ECMA.427.PURL Tests` {}
 
@@ -45,7 +46,7 @@ extension `ECMA.427.PURL Tests`.Test.Unit {
         #expect(purl.type == "deb")
         #expect(purl.namespace == ["debian"])
         #expect(purl.name == "curl")
-        #expect(purl.version == "7.50.3-1")
+        #expect(purl.version?.value == "7.50.3-1")
         #expect(purl.qualifiers.map(\.key) == ["arch", "distro"])
         #expect(purl.subpath == ["usr", "bin"])
         #expect(purl.description == "pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie#usr/bin")
@@ -57,7 +58,7 @@ extension `ECMA.427.PURL Tests`.Test.Unit {
             type: "Generic",
             namespace: ["@scope"],
             name: "a b",
-            version: "1.0+build",
+            version: Version.Opaque("1.0+build"),
             qualifiers: [try ECMA.`427`.PURL.Qualifier(key: "Download_URL", value: "https://example.com/a?b=c")]
         )
         #expect(purl.description == "pkg:generic/%40scope/a%20b@1.0%2Bbuild?download_url=https:%2F%2Fexample.com%2Fa%3Fb%3Dc")

@@ -17,6 +17,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ecma", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/version", branch: "main"),
     ],
     targets: [
         .target(
@@ -24,12 +25,14 @@ let package = Package(
             dependencies: [
                 .product(name: "ECMA", package: "ecma"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .testTarget(
             name: "ECMA 427 Tests",
             dependencies: [
-                .target(name: "ECMA 427")
+                .target(name: "ECMA 427"),
+                .product(name: "Version", package: "version"),
             ]
         ),
     ],

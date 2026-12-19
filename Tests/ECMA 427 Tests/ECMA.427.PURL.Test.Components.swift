@@ -1,4 +1,5 @@
 import ECMA_427
+import Version
 
 extension `ECMA.427.PURL Tests`.Test {
     struct Components: Sendable, Equatable {
@@ -17,7 +18,7 @@ extension `ECMA.427.PURL Tests`.Test.Components {
             type: purl.type,
             namespace: purl.namespace.isEmpty ? nil : purl.namespace.joined(separator: "/"),
             name: purl.name,
-            version: purl.version,
+            version: purl.version?.value,
             qualifiers: Dictionary(uniqueKeysWithValues: purl.qualifiers.map { ($0.key, $0.value) }),
             subpath: purl.subpath.isEmpty ? nil : purl.subpath.joined(separator: "/")
         )
@@ -30,7 +31,7 @@ extension `ECMA.427.PURL Tests`.Test.Components {
             type: type,
             namespace: namespace?.split(separator: "/").map(String.init) ?? [],
             name: name,
-            version: version,
+            version: version.map { Version.Opaque($0) },
             qualifiers: try qualifiers.map { element throws(ECMA.`427`.Error) in
                 try ECMA.`427`.PURL.Qualifier(key: element.key, value: element.value)
             },
