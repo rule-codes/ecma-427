@@ -1,13 +1,33 @@
 # ecma-427
 
-Use this package when you need to read, build or compare Package-URLs (PURLs), the `pkg:` identifiers that SBOM formats use to name a package. Start from `ECMA.`427`.PURL`. For the SBOM formats themselves, use ecma-424 for CycloneDX or iso-5962 for SPDX.
+Use this package when you need to read, build or compare Package-URLs (PURLs), the pkg: identifiers that SBOM formats use to name a package.
 
-## Laws
+Class: standard.
 
-- Parsing a string and building from components both give the canonical form, and `ECMA.`427`.PURL.description` prints it. Two PURLs that differ only in ways the canonical form removes are equal.
-- In the canonical form the scheme and type are lowercase, as are qualifier keys. Qualifiers are sorted by key, and a qualifier with an empty value is dropped. An empty version counts as no version.
-- Subpath segments that are empty, `.` or `..` are dropped. Leading and trailing slashes around the name are stripped, and any slashes right after `pkg:` are ignored.
-- Each component is percent-encoded on output, leaving only ASCII letters, digits, `-._~` and `:` as they are. So `+` in a version prints as `%2B`, and a `,` inside a qualifier value as `%2C`.
-- A malformed `%` escape, or escapes that don't decode to UTF-8, are refused. So is a namespace or subpath segment that decodes to text containing `/`.
-- Qualifier keys must be unique ignoring case, may not be percent-encoded, and must start with an ASCII letter followed by letters, digits, `.`, `-` or `_`. A type must start with an ASCII letter followed by letters, digits, `.` or `-`.
-- No rules of individual package types are applied. The names of `github` or `pypi` packages keep their case, `_` is not changed to `-`, no type requires a namespace or a version, and the `checksum` qualifier stays one value.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ecma-427", branch: "main")`
+- `.product(name: "ECMA 427", package: "ecma-427")`
+
+## Products
+
+- `ECMA 427` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### ECMA_427
+
+- `ECMA.427` (enum)
+- `ECMA.427.Error` (enum)
+- `ECMA.427.PURL` (struct)
+- `ECMA.427.PURL.Qualifier` (struct)
