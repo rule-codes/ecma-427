@@ -74,6 +74,12 @@ extension `ECMA.427.PURL Tests`.Test.`Edge Case` {
     }
 
     @Test
+    func `a built PURL leaves out a qualifier with an empty value`() throws {
+        let purl = try ECMA.`427`.PURL(type: "npm", name: "foo", qualifiers: [try ECMA.`427`.PURL.Qualifier(key: "arch", value: "")])
+        #expect(purl.qualifiers.isEmpty)
+    }
+
+    @Test
     func `a malformed escape is refused`() {
         #expect(throws: ECMA.`427`.Error.encoding) { try ECMA.`427`.PURL("pkg:npm/fo%zz") }
         #expect(throws: ECMA.`427`.Error.encoding) { try ECMA.`427`.PURL("pkg:npm/foo@1%2") }
