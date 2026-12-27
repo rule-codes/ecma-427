@@ -119,4 +119,35 @@ extension `ECMA.427.PURL Tests`.Test.`Edge Case` {
     func `a type must start with a letter`() {
         #expect(throws: ECMA.`427`.Error.type) { try ECMA.`427`.PURL(type: "3d", name: "c") }
     }
+
+    @Test
+    func `slashes around a name are not part of it`() throws {
+        #expect(try ECMA.`427`.PURL("pkg:npm/foo//").name == "foo")
+        #expect(try ECMA.`427`.PURL(type: "npm", name: "//foo/bar/").name == "foo/bar")
+        #expect(throws: ECMA.`427`.Error.name) { try ECMA.`427`.PURL(type: "npm", name: "//") }
+    }
+
+    @Test(arguments: ["", "1a", "\u{E9}t\u{E9}"])
+    func `a qualifier key must start with an ASCII letter`(key: String) {
+        #expect(throws: ECMA.`427`.Error.key(key)) { try ECMA.`427`.PURL.Qualifier(key: key, value: "v") }
+    }
+
+    @Test(arguments: ["", "a/b"])
+    func `a built PURL refuses a namespace segment that is empty or holds a slash`(segment: String) {
+        #expect(throws: ECMA.`427`.Error.namespace) { try ECMA.`427`.PURL(type: "npm", namespace: ["x", segment], name: "c") }
+    }
+
+    @Test
+    func `a built PURL refuses a repeated qualifier key and a slash in a subpath segment`() throws {
+        let pair = [try ECMA.`427`.PURL.Qualifier(key: "a", value: "1"), try ECMA.`427`.PURL.Qualifier(key: "A", value: "2")]
+        #expect(throws: ECMA.`427`.Error.duplicate("a")) { try ECMA.`427`.PURL(type: "npm", name: "c", qualifiers: pair) }
+        #expect(throws: ECMA.`427`.Error.subpath) { try ECMA.`427`.PURL(type: "npm", name: "c", subpath: ["a/b"]) }
+    }
+
+    @Test
+    func `an empty version is no version`() throws {
+        let purl = try ECMA.`427`.PURL(type: "npm", name: "c", version: Version.Opaque(""))
+        #expect(purl.version == nil)
+        #expect(purl.description == "pkg:npm/c")
+    }
 }

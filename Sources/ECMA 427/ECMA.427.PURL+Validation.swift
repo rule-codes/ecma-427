@@ -5,10 +5,9 @@ extension ECMA.`427`.PURL {
     }
 
     static func trimmed(_ name: String) -> String {
-        guard let first = name.firstIndex(where: { $0 != "/" }) else { return "" }
-        guard let last = name.lastIndex(where: { $0 != "/" }) else { return "" }
-        if first == name.startIndex && name.index(after: last) == name.endIndex { return name }
-        return String(name[first...last])
+        var rest = name.drop { $0 == "/" }
+        while rest.last == "/" { rest = rest.dropLast() }
+        return String(rest)
     }
 
     static func isEmpty(segment: String) -> Bool {
