@@ -9,7 +9,7 @@ extension ECMA.`427`.PURL {
 
     static func decode(_ text: Substring) throws(ECMA.`427`.Error) -> String {
         let escapes = text.split(separator: "%", omittingEmptySubsequences: false).dropFirst()
-        guard escapes.allSatisfy({ $0.prefix(2).count == 2 && $0.prefix(2).allSatisfy(\.isHexDigit) }) else {
+        guard escapes.allSatisfy({ $0.prefix(2).count == 2 && $0.prefix(2).allSatisfy({ $0.isHexDigit }) }) else {
             throw .encoding
         }
         guard let decoded = String(validating: IETF.RFC.`3986`.percentDecode(Array(text.utf8)), as: UTF8.self) else {
